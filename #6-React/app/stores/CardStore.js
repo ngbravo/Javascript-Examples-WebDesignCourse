@@ -24,14 +24,11 @@ export default _.extend({}, EventEmitter.prototype, {
   getNextId: function(){
     var id = -1;
     if(this.items && this.items.length > 0){
-      id = this.items.reduce(function(prev, curr){
-        if(prev.id > curr.id){
-          return prev.id;
+      for (var i = 0, len = this.items.length; i < len; i++) {
+        if (this.items[i].id > id) {
+          id = this.items[i].id;
         }
-        else{
-          return curr.id;
-        }
-      }, {id:-1});
+      }
     }
 
     return id + 1;
