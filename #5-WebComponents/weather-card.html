@@ -38,7 +38,7 @@
 
         var appId = "bd82977b86bf27fb59a04b61b657fb6f"
 
-        xhttp.open("GET", "http://api.openweathermap.org/data/2.5/weather?q="+this.city+","+this.country + "&appid=" + appId, false);
+        xhttp.open("GET", "https://api.openweathermap.org/data/2.5/weather?q="+this.city+","+this.country + "&appid=" + appId, false);
         xhttp.send();
         var data = JSON.parse(xhttp.responseText);
 
