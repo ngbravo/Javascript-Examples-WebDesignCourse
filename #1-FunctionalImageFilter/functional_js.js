@@ -59,7 +59,8 @@ function sqr(n) {
 
 function validator(message, fun) {
     var f = function(/* args */) {
-        return fun.apply(fun, arguments);
+        return fun.apply(fun, arguments) ?
+            true : message;
     };
     f['message'] = message;
     return f;
